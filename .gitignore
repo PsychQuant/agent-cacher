@@ -1,0 +1,33 @@
+# Reference clones — not part of source, but reference/README.md ships
+reference/*/
+!reference/README.md
+
+# Cache artifacts (when running locally)
+.cache/
+*.cache
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+.spectra/
+openspec/.vector-search.db*
+
+# Swift / SwiftPM
+.build/
+.swiftpm/
+*.xcodeproj
+DerivedData/
+
+# Claude Code / Spectra local state
+.agents/
+.claude/
