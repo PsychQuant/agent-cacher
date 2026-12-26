@@ -1,6 +1,6 @@
 import AgentCacherCore
 import Foundation
-import MCP
+import CheMCPKit
 
 /// Pure functions that produce the JSON text returned to MCP clients. Kept
 /// independent of the Server actor / transport so the same encoding can be

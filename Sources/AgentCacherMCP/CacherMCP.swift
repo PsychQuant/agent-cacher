@@ -1,6 +1,6 @@
 import AgentCacherCore
 import Foundation
-import MCP
+import CheMCPKit
 
 @main
 struct CacherMCP {
@@ -28,11 +28,11 @@ struct CacherMCP {
         )
 
         // Tool registration
-        await server.withMethodHandler(ListTools.self) { _ in
+        await server.setHandler(for: ListTools.self) { _, _ in
             return .init(tools: MCPCacheTools.toolDescriptors)
         }
 
-        await server.withMethodHandler(CallTool.self) { params in
+        await server.setHandler(for: CallTool.self) { params, _ in
             do {
                 let query = try CacheQuery(databasePath: dbURL)
                 defer { query.close() }
@@ -69,9 +69,7 @@ struct CacherMCP {
             }
         }
 
-        let transport = StdioTransport()
-        try await server.start(transport: transport)
-        await server.waitUntilCompleted()
+        await StdioServer.run(server)
     }
 }
 
