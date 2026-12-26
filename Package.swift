@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "agent-cacher",
     platforms: [
-        .macOS(.v14),
+        .macOS(.v15),
     ],
     products: [
         .library(name: "AgentCacherCore", targets: ["AgentCacherCore"]),
@@ -13,7 +13,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-argument-parser", from: "1.7.1"),
-        .package(url: "https://github.com/modelcontextprotocol/swift-sdk", from: "0.12.0"),
+        .package(url: "https://github.com/PsychQuant/che-mcp-kit-swift.git", .upToNextMinor(from: "0.3.0"))
     ],
     targets: [
         .target(
@@ -32,7 +32,7 @@ let package = Package(
             name: "AgentCacherMCP",
             dependencies: [
                 "AgentCacherCore",
-                .product(name: "MCP", package: "swift-sdk"),
+                .product(name: "CheMCPKit", package: "che-mcp-kit-swift"),
             ],
             path: "Sources/AgentCacherMCP"
         ),
